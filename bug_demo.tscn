@@ -1,0 +1,59 @@
+[gd_scene load_steps=2 format=3 uid="uid://cnm3gqrpyb0ki"]
+
+[ext_resource type="Script" uid="uid://dxpxj2iscembf" path="res://bug_demo.gd" id="1_demo"]
+
+[node name="BugDemo" type="Node"]
+script = ExtResource("1_demo")
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="UI/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Bug Reproduction: stack_count_limit in transfer()"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="UI/VBoxContainer"]
+layout_mode = 2
+text = "Plugin: rubonnek.inventory_manager v1.2.2 | Godot 4.5.1"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="UI/VBoxContainer"]
+layout_mode = 2
+
+[node name="TestButton" type="Button" parent="UI/VBoxContainer"]
+layout_mode = 2
+text = "Run Bug Test"
+
+[node name="HSeparator2" type="HSeparator" parent="UI/VBoxContainer"]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="OutputLabel" type="Label" parent="UI/VBoxContainer/ScrollContainer"]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "Click 'Run Bug Test' to start..."
+autowrap_mode = 3
